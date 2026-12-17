@@ -45,15 +45,34 @@ section{padding:110px 0}
 .brand{text-decoration:none;color:#fff;line-height:1.2;transition:color .35s}
 .brand b{display:block;font-size:20px;font-weight:500}
 .brand span{font-size:13.5px;opacity:.85}
-.nav{display:flex;gap:28px;list-style:none}
-.nav a{color:#fff;text-decoration:none;font-size:16px;opacity:.92;transition:color .35s}
-.nav a:hover{opacity:1}
+/* menu (Haya 17.12): the section links sit one under the other in a panel that opens from the menu button */
+.top .wrap{position:relative}
+.top-end{display:flex;align-items:center;gap:12px}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:8px 18px;border-radius:999px;font:inherit;font-size:16px;font-weight:500;line-height:1;color:#fff;background:rgba(30,50,70,.32);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .35s,color .35s,border-color .35s}
+.menu-btn .bars{position:relative;width:18px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;transition:border-color .2s}
+.menu-btn .bars::before,.menu-btn .bars::after{content:"";position:absolute;inset:3px 0 auto;border-top:2px solid currentColor;transition:transform .2s}
+.top.open .menu-btn .bars{border-color:transparent}
+.top.open .menu-btn .bars::before{transform:rotate(45deg)}
+.top.open .menu-btn .bars::after{transform:rotate(-45deg)}
+.top.scrolled .menu-btn{color:var(--ink);background:transparent;border-color:#CDBDAA}
+.top.open .menu-btn{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.menu{position:absolute;top:calc(100% - 4px);left:24px;width:250px;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(40,30,20,.16)}
+.nav{display:flex;flex-direction:column;gap:2px;list-style:none}
+.nav li+li{border-top:1px solid var(--line)}
+.nav a{display:block;padding:10px 16px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.5}
+.nav a:hover{background:var(--sand)}
+.js .menu{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.js .top.open .menu{opacity:1;visibility:visible;transform:none}
+html:not(.js) .menu,html:not(.js) .menu-btn{display:none}
+/* soft veil over the page while the menu is open */
+html::after{content:"";position:fixed;inset:0;z-index:19;background:rgba(40,30,20,.22);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+html.menu-open::after{opacity:1;visibility:visible}
 .top .btn{min-height:42px;padding:8px 20px;font-size:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);color:#fff;backdrop-filter:blur(6px)}
 .top.scrolled{background:rgba(246,241,234,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-.top.scrolled .brand,.top.scrolled .nav a{color:var(--ink)}
+.top.scrolled .brand{color:var(--ink)}
 .top.scrolled .btn{background:var(--accent);border-color:var(--accent)}
-.top .brand b,.top .nav a{text-shadow:0 1px 12px rgba(30,50,70,.25)}
-.top.scrolled .brand b,.top.scrolled .nav a{text-shadow:none}
+.top .brand b{text-shadow:0 1px 12px rgba(30,50,70,.25)}
+.top.scrolled .brand b{text-shadow:none}
 
 /* cover */
 .cover{position:relative;min-height:100svh;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#8DB7DA}
@@ -150,7 +169,6 @@ footer a{color:var(--ink2)}
 .fab{display:none}
 
 @media (max-width:900px){
-  .nav{display:none}
   .intro .wrap,.about .wrap{grid-template-columns:1fr;gap:36px}
   .intro .portrait{position:static;display:flex;align-items:center;gap:18px}
   .intro .portrait img{width:104px;height:122px;aspect-ratio:auto;border-width:5px;border-radius:12px;object-position:50% 30%}
@@ -165,6 +183,7 @@ footer a{color:var(--ink2)}
   .wrap{padding:0 20px}
   .top .wrap{height:64px}
   .top .btn{display:none}
+  .menu{left:20px;right:20px;width:auto}
   .cover{align-items:flex-start}
   .cover-img{object-position:18% 100%}
   .cover::after{background:linear-gradient(180deg,rgba(38,62,86,.5) 0%,rgba(38,62,86,.18) 40%,rgba(38,62,86,0) 60%)}
