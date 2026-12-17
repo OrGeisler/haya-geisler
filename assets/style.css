@@ -92,12 +92,12 @@ html.menu-open::after{opacity:1;visibility:visible}
 .cue svg{width:28px;height:28px}
 @keyframes float{50%{transform:translate(-50%,6px)}}
 
-/* intro with Haya's photo */
-.intro .wrap{display:grid;grid-template-columns:240px 1fr;gap:72px;align-items:start;max-width:1000px}
+/* about with Haya's photo (moved from the intro 17.12: Or saw "about" twice) */
+.about .wrap{display:grid;grid-template-columns:240px 1fr;gap:72px;align-items:start;max-width:1000px}
 .portrait img{width:100%;height:auto;aspect-ratio:4/4.7;object-fit:cover;object-position:50% 0;border-radius:14px;background:var(--sand);border:7px solid #fff;box-shadow:0 1px 2px rgba(59,47,42,.06),0 18px 40px -20px rgba(59,47,42,.35)}
 .portrait figcaption{margin-top:14px;text-align:center;font-size:15px;color:var(--muted);line-height:1.5}
 .portrait figcaption b{display:block;font-size:19px}
-.intro .portrait{position:sticky;top:110px}
+.about .portrait{position:sticky;top:110px}
 .pull{font-size:clamp(24px,2.8vw,30px);font-weight:400;color:var(--ink);line-height:1.4;margin:1.2em 0}
 .pull.accent{color:var(--accent)}
 .intro .actions{margin-top:6px}
@@ -183,9 +183,9 @@ footer a{color:var(--ink2)}
 
 @media (max-width:900px){
   .intro .wrap,.about .wrap{grid-template-columns:1fr;gap:36px}
-  .intro .portrait{position:static;display:flex;align-items:center;gap:18px}
-  .intro .portrait img{width:104px;height:122px;aspect-ratio:auto;border-width:5px;border-radius:12px;object-position:50% 30%}
-  .intro .portrait figcaption{margin:0;text-align:right}
+  .about .portrait{position:static;display:flex;align-items:center;gap:18px}
+  .about .portrait img{width:104px;height:122px;aspect-ratio:auto;border-width:5px;border-radius:12px;object-position:50% 30%}
+  .about .portrait figcaption{margin:0;text-align:right}
   .pillars{grid-template-columns:1fr 1fr}
   .pillars li:last-child{grid-column:1/-1}
 }
