@@ -145,7 +145,7 @@ html.menu-open::after{opacity:1;visibility:visible}
 
 /* quote band: a strip of the cover's sky with Haya's line */
 .band{position:relative;padding:0;min-height:340px;display:grid;place-items:center;overflow:hidden;background:#8DB7DA}
-.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,62,86,.34),rgba(38,62,86,.18))}
 .band blockquote{position:relative;z-index:1;max-width:760px;padding:70px 24px;text-align:center;color:#fff;font-size:clamp(25px,3.2vw,36px);font-weight:300;line-height:1.45;text-wrap:balance;text-shadow:0 1px 16px rgba(20,40,60,.35)}
 .band blockquote::before{content:"”";display:block;font-size:80px;line-height:.5;margin-bottom:14px;opacity:.85}
